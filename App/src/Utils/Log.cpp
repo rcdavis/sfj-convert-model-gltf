@@ -8,7 +8,25 @@
 
 std::shared_ptr<spdlog::logger> Log::s_CoreLogger;
 
-void Log::Init() {
+void Log::Init(const Level level) {
+	spdlog::level::level_enum spdlogLevel = spdlog::level::trace;
+	switch (level) {
+		case Level::Info:
+			spdlogLevel = spdlog::level::info;
+			break;
+		case Level::Warn:
+			spdlogLevel = spdlog::level::warn;
+			break;
+		case Level::Error:
+			spdlogLevel = spdlog::level::err;
+			break;
+		case Level::Critical:
+			spdlogLevel = spdlog::level::critical;
+			break;
+		default:
+			break;
+	}
+
 	std::array<spdlog::sink_ptr, 2> logSinks {
 		std::make_shared<spdlog::sinks::stderr_color_sink_mt>(),
 		std::make_shared<spdlog::sinks::basic_file_sink_mt>("SFJ.log", true)
@@ -18,7 +36,7 @@ void Log::Init() {
 	logSinks[1]->set_pattern("[%T] [%l] %n: %v");
 
 	s_CoreLogger = std::make_shared<spdlog::logger>("SFJ", std::cbegin(logSinks), std::cend(logSinks));
-	s_CoreLogger->set_level(spdlog::level::trace);
-	s_CoreLogger->flush_on(spdlog::level::trace);
+	s_CoreLogger->set_level(spdlogLevel);
+	s_CoreLogger->flush_on(spdlogLevel);
 	spdlog::register_logger(s_CoreLogger);
 }

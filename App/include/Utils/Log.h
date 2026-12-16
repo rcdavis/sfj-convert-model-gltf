@@ -5,7 +5,16 @@
 
 class Log {
 public:
-	static void Init();
+	enum class Level : uint8_t {
+		Trace,
+		Info,
+		Warn,
+		Error,
+		Critical,
+	};
+
+public:
+	static void Init(const Level level = Level::Trace);
 
 	static std::shared_ptr<spdlog::logger>& GetCoreLogger() { return s_CoreLogger; }
 
