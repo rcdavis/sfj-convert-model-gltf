@@ -15,7 +15,7 @@ public:
 	};
 
 public:
-	static void Init(const Level level = Level::Trace);
+	static void Init(const std::string& tag, const Level level = Level::Trace);
 
 	static std::shared_ptr<spdlog::logger>& GetCoreLogger() { return s_CoreLogger; }
 
