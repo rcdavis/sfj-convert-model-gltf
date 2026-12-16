@@ -1,11 +1,21 @@
 #pragma once
 
 #include <memory>
-#include "spdlog/spdlog.h"
+#include "spdlog/logger.h"
 
 class Log {
 public:
-	static void Init();
+	enum class Level : uint8_t {
+		Trace,
+		Info,
+		Warn,
+		Error,
+		Critical,
+		Off,
+	};
+
+public:
+	static void Init(const std::string& tag, const Level level = Level::Trace);
 
 	static std::shared_ptr<spdlog::logger>& GetCoreLogger() { return s_CoreLogger; }
 

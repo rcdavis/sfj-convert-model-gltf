@@ -2,10 +2,25 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
-			"name": "App (Linux Debug)",
+			"name": "App (LLDB)",
+			"type": "lldb",
+			"request": "launch",
+			"program": "${command:cmake.launchTargetPath}",
+			"args": [
+				"res/meshes/Player.mesh",
+				"res/meshes/Player.gltf",
+				"res/textures/D_Main_character_EC.png",
+				"res/textures/N_Main_character_EC.png"
+			],
+			"cwd": "${command:cmake.launchTargetDirectory}",
+			"stopOnEntry": false,
+			"preLaunchTask": "Build All"
+		},
+		{
+			"name": "App",
 			"type": "cppdbg",
 			"request": "launch",
-			"program": "${workspaceFolder}/build-linux-debug/App/App",
+			"program": "${command:cmake.launchTargetPath}",
 			"args": [
 				"res/meshes/Player.mesh",
 				"res/meshes/Player.gltf",
@@ -13,7 +28,7 @@
 				"res/textures/N_Main_character_EC.png"
 			],
 			"stopAtEntry": false,
-			"cwd": "${workspaceFolder}/build-linux-debug/App",
+			"cwd": "${command:cmake.launchTargetDirectory}",
 			"environment": [],
 			"externalConsole": false,
 			"MIMode": "gdb",
@@ -25,33 +40,7 @@
 				}
 			],
 			"miDebuggerPath": "/usr/bin/gdb",
-			"preLaunchTask": "Build All (Linux Debug)"
-		},
-		{
-			"name": "App (Linux Release)",
-			"type": "cppdbg",
-			"request": "launch",
-			"program": "${workspaceFolder}/build-linux-release/App/App",
-			"args": [
-				"res/meshes/Player.mesh",
-				"res/models/Player.gltf",
-				"res/textures/D_Main_character_EC.png",
-				"res/textures/N_Main_character_EC.png"
-			],
-			"stopAtEntry": false,
-			"cwd": "${workspaceFolder}/build-linux-release/App",
-			"environment": [],
-			"externalConsole": false,
-			"MIMode": "gdb",
-			"setupCommands": [
-				{
-					"description": "Enable pretty-printing",
-					"text": "-enable-pretty-printing",
-					"ignoreFailures": true
-				}
-			],
-			"miDebuggerPath": "/usr/bin/gdb",
-			"preLaunchTask": "Build All (Linux Release)"
+			"preLaunchTask": "Build All"
 		}
 	]
 }

@@ -2,31 +2,16 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Build All (Linux Debug)",
+			"label": "Build All",
 			"type": "shell",
-			"command": "ninja",
-			"args": [],
-			"options": {
-				"cwd": "${workspaceFolder}/build-linux-debug"
-			},
+			"command": "cmake",
+			"args": [
+				"--build",
+				"${command:cmake.buildDirectory}"
+			],
 			"group": {
 				"kind": "build",
 				"isDefault": true
-			},
-			"presentation": {
-				"reveal": "always"
-			}
-		},
-		{
-			"label": "Build All (Linux Release)",
-			"type": "shell",
-			"command": "ninja",
-			"args": [],
-			"options": {
-				"cwd": "${workspaceFolder}/build-linux-release"
-			},
-			"group": {
-				"kind": "build"
 			},
 			"presentation": {
 				"reveal": "always"

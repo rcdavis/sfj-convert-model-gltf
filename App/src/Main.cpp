@@ -5,7 +5,7 @@
 #include "MeshData.h"
 
 int main(int argc, char** argv) {
-	Log::Init();
+	Log::Init("SFJ");
 
 	if (argc < 5) {
 		LOG_ERROR("No mesh file, GLTF file, or texture files specified");
