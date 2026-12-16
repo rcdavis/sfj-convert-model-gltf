@@ -11,6 +11,7 @@ public:
 		Warn,
 		Error,
 		Critical,
+		Off,
 	};
 
 public:

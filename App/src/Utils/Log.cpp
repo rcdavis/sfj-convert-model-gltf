@@ -23,6 +23,9 @@ void Log::Init(const Level level) {
 		case Level::Critical:
 			spdlogLevel = spdlog::level::critical;
 			break;
+		case Level::Off:
+			spdlogLevel = spdlog::level::off;
+			break;
 		default:
 			break;
 	}
